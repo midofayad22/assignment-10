@@ -1,0 +1,1926 @@
+/* ==========================================================================
+   1. المتغيرات العامة ونظام الثيم
+   ========================================================================== */
+:root {
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent: #ec4899;
+
+  --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-main: 0.4s var(--ease-main);
+
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-muted: #f1f5f9;
+  --bg-header: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --border-subtle: #e2e8f0;
+  --shadow-soft: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+  --shadow-elevated: 0 20px 44px -14px rgba(15, 23, 42, 0.16);
+
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-alexandria: "Alexandria", sans-serif;
+}
+
+html.dark {
+  --bg-page: #060a17;
+  --bg-surface: #0b1124;
+  --bg-card: #101830;
+  --bg-muted: #172240;
+  --bg-header: rgba(6, 10, 23, 0.9);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --shadow-soft: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 24px 48px -14px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   2. الأساسيات والخطوط والـ Scrollbar
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-tajawal);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition-main),
+    color var(--transition-main);
+}
+
+body.font-tajawal,
+.font-tajawal {
+  font-family: var(--font-tajawal);
+}
+body.font-cairo,
+.font-cairo {
+  font-family: var(--font-cairo);
+}
+body.font-alexandria,
+.font-alexandria {
+  font-family: var(--font-alexandria);
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.font-serif {
+  font-family: Georgia, serif;
+}
+
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  transition: all var(--transition-main);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:active,
+a:active {
+  transform: scale(0.98);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-primary) 70%, var(--color-secondary));
+  border-radius: 9999px;
+  transition: background var(--transition-main);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* ==========================================================================
+   3. شبكة التخطيط والمسافات
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.max-w-7xl {
+  max-width: 80rem;
+}
+.max-w-2xl {
+  max-width: 42rem;
+}
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.mx-auto {
+  margin-inline: auto;
+}
+.mr-auto {
+  margin-right: auto;
+}
+.mr-4 {
+  margin-right: 1rem;
+}
+.ml-4 {
+  margin-left: 1rem;
+}
+.ml-8 {
+  margin-left: 2rem;
+}
+.me-2 {
+  margin-inline-end: 0.5rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.mt-6 {
+  margin-top: 1.5rem;
+}
+.mt-16 {
+  margin-top: 4rem;
+}
+.mt-20 {
+  margin-top: 5rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mb-10 {
+  margin-bottom: 2.5rem;
+}
+.mb-12 {
+  margin-bottom: 3rem;
+}
+.mb-16 {
+  margin-bottom: 4rem;
+}
+
+.p-1 {
+  padding: 0.25rem;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-5 {
+  padding: 1.25rem;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.p-12 {
+  padding: 2.75rem;
+}
+
+.px-0 {
+  padding-inline: 0;
+}
+.px-2 {
+  padding-inline: 0.5rem;
+}
+.px-3 {
+  padding-inline: 0.75rem;
+}
+.px-4 {
+  padding-inline: 1rem;
+}
+.px-5 {
+  padding-inline: 1.25rem;
+}
+.px-6 {
+  padding-inline: 1.5rem;
+}
+.px-8 {
+  padding-inline: 2rem;
+}
+.px-10 {
+  padding-inline: 2.5rem;
+}
+.px-12 {
+  padding-inline: 3rem;
+}
+
+.py-1 {
+  padding-block: 0.25rem;
+}
+.py-2 {
+  padding-block: 0.5rem;
+}
+.py-2\.5 {
+  padding-block: 0.625rem;
+}
+.py-3 {
+  padding-block: 0.75rem;
+}
+.py-4 {
+  padding-block: 1rem;
+}
+.py-5 {
+  padding-block: 1.15rem;
+}
+.py-16 {
+  padding-block: 4rem;
+}
+.py-24 {
+  padding-block: 5.5rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
+}
+.pt-8 {
+  padding-top: 2rem;
+}
+.pt-24 {
+  padding-top: 6rem;
+}
+.pt-40 {
+  padding-top: 7rem;
+}
+.pb-8 {
+  padding-bottom: 1.5rem;
+}
+.pb-16 {
+  padding-bottom: 4rem;
+}
+.pr-8 {
+  padding-right: 2rem;
+}
+.pl-8 {
+  padding-left: 2rem;
+}
+.pl-16 {
+  padding-left: 4rem;
+}
+
+.flex {
+  display: flex;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.grid {
+  display: grid;
+}
+.block {
+  display: block;
+}
+.inline-block {
+  display: inline-block;
+}
+.hidden {
+  display: none !important;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-stretch {
+  align-items: stretch;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.flex-1 {
+  flex: 1;
+}
+.flex-grow {
+  flex-grow: 1;
+}
+.flex-shrink-0,
+.shrink-0 {
+  flex-shrink: 0;
+}
+.self-stretch {
+  align-self: stretch;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-5 {
+  gap: 1.25rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.gap-12 {
+  gap: 3rem;
+}
+.gap-36 {
+  gap: 4rem;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+.space-y-8 > * + * {
+  margin-top: 2rem;
+}
+.space-y-12 > * + * {
+  margin-top: 3rem;
+}
+.space-x-2 > * + * {
+  margin-inline-start: 0.5rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.fixed {
+  position: fixed;
+}
+.inset-0 {
+  inset: 0;
+}
+.top-0 {
+  top: 0;
+}
+.top-1 {
+  top: 0.25rem;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.top-1\/3 {
+  top: 33.333%;
+}
+.top-1\/4 {
+  top: 25%;
+}
+.bottom-0 {
+  bottom: 0;
+}
+.bottom-4 {
+  bottom: 1rem;
+}
+.bottom-8 {
+  bottom: 2rem;
+}
+.bottom-1\/4 {
+  bottom: 25%;
+}
+.right-0 {
+  right: 0;
+}
+.right-1\/2 {
+  right: 50%;
+}
+.right-1\/3 {
+  right: 33.333%;
+}
+.right-1\/4 {
+  right: 25%;
+}
+.left-0 {
+  left: 0;
+}
+.left-1 {
+  left: 0.25rem;
+}
+.left-4 {
+  left: 1rem;
+}
+.left-8 {
+  left: 2rem;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.left-1\/3 {
+  left: 33.333%;
+}
+.left-1\/4 {
+  left: 25%;
+}
+
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-50 {
+  z-index: 50;
+}
+.z-\[60\] {
+  z-index: 60;
+}
+.z-\[70\] {
+  z-index: 70;
+}
+
+.w-full {
+  width: 100%;
+}
+.w-1\/2 {
+  width: 50%;
+}
+.w-1 {
+  width: 0.25rem;
+}
+.w-1\.5 {
+  width: 0.375rem;
+}
+.w-2 {
+  width: 0.5rem;
+}
+.w-2\.5 {
+  width: 0.625rem;
+}
+.w-3 {
+  width: 0.75rem;
+}
+.w-5 {
+  width: 1.25rem;
+}
+.w-6 {
+  width: 1.5rem;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-10 {
+  width: 2.5rem;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-14 {
+  width: 3.5rem;
+}
+.w-16 {
+  width: 4rem;
+}
+.w-24 {
+  width: 6rem;
+}
+.w-64 {
+  width: 16rem;
+}
+.w-80 {
+  width: 20rem;
+}
+.w-96 {
+  width: 24rem;
+}
+
+.h-full {
+  height: 100%;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.h-px {
+  height: 1px;
+}
+.h-1\.5 {
+  height: 0.375rem;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-2\.5 {
+  height: 0.625rem;
+}
+.h-3 {
+  height: 0.75rem;
+}
+.h-5 {
+  height: 1.25rem;
+}
+.h-6 {
+  height: 1.5rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-10 {
+  height: 2.5rem;
+}
+.h-12 {
+  height: 3rem;
+}
+.h-14 {
+  height: 3.5rem;
+}
+.h-16 {
+  height: 4rem;
+}
+.h-24 {
+  height: 6rem;
+}
+.h-64 {
+  height: 16rem;
+}
+.h-72 {
+  height: 18rem;
+}
+.h-80 {
+  height: 20rem;
+}
+.h-96 {
+  height: 24rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+.rounded-2xl {
+  border-radius: 1rem;
+}
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-l-xl {
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+}
+.text-base {
+  font-size: 1rem;
+}
+.text-lg {
+  font-size: 1.125rem;
+}
+.text-xl {
+  font-size: 1.25rem;
+}
+.text-2xl {
+  font-size: 1.5rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+}
+.text-5xl {
+  font-size: 2.75rem;
+}
+.text-6xl {
+  font-size: 3.5rem;
+}
+.text-7xl {
+  font-size: 4.25rem;
+}
+.text-8xl {
+  font-size: 5rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-black {
+  font-weight: 900;
+}
+.leading-tight {
+  line-height: 1.25;
+}
+.leading-relaxed {
+  line-height: 1.75;
+}
+.leading-none {
+  line-height: 1;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+.visible {
+  visibility: visible;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-100 {
+  opacity: 1;
+}
+.opacity-10 {
+  opacity: 0.1;
+}
+.opacity-75 {
+  opacity: 0.75;
+}
+
+.transition-all,
+.transition-colors,
+.transition-transform,
+.transition-opacity {
+  transition: all var(--transition-main);
+}
+.duration-300,
+.duration-500 {
+  transition-duration: 0.4s;
+}
+.ease-in-out {
+  transition-timing-function: var(--ease-main);
+}
+
+.translate-x-full {
+  transform: translateX(100%);
+}
+.-translate-x-1\/2 {
+  transform: translateX(-50%);
+}
+.translate-x-1\/2 {
+  transform: translateX(50%);
+}
+.-translate-y-1\/2 {
+  transform: translateY(-50%);
+}
+.-translate-x-4 {
+  transform: translateX(-1rem);
+}
+.translate-x-4 {
+  transform: translateX(1rem);
+}
+.-rotate-45 {
+  transform: rotate(-45deg);
+}
+.-rotate-90 {
+  transform: rotate(-90deg);
+}
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   4. الألوان والتدرجات والإضاءة الهادئة
+   ========================================================================== */
+.text-primary {
+  color: var(--color-primary) !important;
+}
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+.text-accent {
+  color: var(--color-accent) !important;
+}
+.text-white {
+  color: #ffffff;
+}
+.text-yellow-400 {
+  color: #facc15;
+}
+.text-amber-500 {
+  color: #f59e0b;
+}
+.text-indigo-400 {
+  color: #818cf8;
+}
+.text-emerald-600 {
+  color: #059669;
+}
+html.dark .dark\:text-emerald-400 {
+  color: #34d399;
+}
+.text-orange-500 {
+  color: #f97316;
+}
+.text-blue-500 {
+  color: #3b82f6;
+}
+.text-red-500 {
+  color: #ef4444;
+}
+.text-purple-400 {
+  color: #c084fc;
+}
+.text-blue-400 {
+  color: #60a5fa;
+}
+.text-green-400 {
+  color: #4ade80;
+}
+.text-orange-400 {
+  color: #fb923c;
+}
+.text-\[\#61DAFB\] {
+  color: #61dafb;
+}
+.text-\[\#4FC08D\] {
+  color: #4fc08d;
+}
+.text-\[\#F24E1E\] {
+  color: #f24e1e;
+}
+.text-\[\#3178C6\] {
+  color: #3178c6;
+}
+.text-\[\#38BDF8\] {
+  color: #38bdf8;
+}
+
+.text-slate-800,
+.text-slate-900 {
+  color: var(--text-primary);
+}
+.text-slate-600,
+.text-slate-700,
+.text-slate-300,
+.text-slate-200 {
+  color: var(--text-secondary);
+}
+.text-slate-400,
+.text-slate-500 {
+  color: var(--text-muted);
+}
+html.dark .dark\:text-white {
+  color: #ffffff;
+}
+html.dark .dark\:text-slate-200 {
+  color: #e2e8f0;
+}
+html.dark .dark\:text-slate-300 {
+  color: #cbd5e1;
+}
+html.dark .dark\:text-slate-400 {
+  color: #94a3b8;
+}
+
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+.bg-secondary {
+  background-color: var(--color-secondary) !important;
+}
+.bg-accent {
+  background-color: var(--color-accent) !important;
+}
+.bg-primary\/10 {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, transparent) !important;
+}
+.bg-primary\/20 {
+  background-color: color-mix(in srgb, var(--color-primary) 18%, transparent) !important;
+}
+.bg-secondary\/20 {
+  background-color: color-mix(in srgb, var(--color-secondary) 18%, transparent) !important;
+}
+.bg-accent\/20 {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent) !important;
+}
+.bg-emerald-400 {
+  background-color: #34d399;
+}
+.bg-emerald-500 {
+  background-color: #10b981;
+}
+.bg-red-500 {
+  background-color: #ef4444;
+}
+.bg-yellow-500 {
+  background-color: #eab308;
+}
+.bg-green-500 {
+  background-color: #22c55e;
+}
+.bg-slate-400 {
+  background-color: #94a3b8;
+}
+.bg-slate-900 {
+  background-color: #0f172a;
+}
+.bg-slate-800 {
+  background-color: #1e293b;
+}
+
+.border-primary {
+  border-color: var(--color-primary) !important;
+}
+.border-secondary {
+  border-color: var(--color-secondary) !important;
+}
+.border-accent {
+  border-color: var(--color-accent) !important;
+}
+.border-primary\/30 {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent) !important;
+}
+.border-secondary\/20 {
+  border-color: color-mix(in srgb, var(--color-secondary) 25%, transparent) !important;
+}
+.border-emerald-500\/30 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.border-white {
+  border-color: #ffffff;
+}
+html.dark .dark\:border-slate-900 {
+  border-color: #0f172a;
+}
+html.dark .dark\:border-slate-950 {
+  border-color: #020617;
+}
+
+.bg-linear-to-r,
+.bg-gradient-to-r {
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.bg-gradient-to-l {
+  background-image: linear-gradient(225deg, var(--color-primary), var(--color-secondary));
+}
+
+.bg-linear-to-br,
+.bg-gradient-to-br {
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.bg-gradient-to-tr {
+  background-image: linear-gradient(45deg, var(--color-primary), var(--color-accent));
+}
+
+.bg-linear-to-b {
+  background-image: linear-gradient(to bottom, var(--color-primary), var(--color-secondary), var(--color-accent));
+}
+
+.bg-clip-text {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+}
+
+/* إخفاء الشبكة المنقطة وإضافة توهج ناعم جداً في الخلفية */
+#hero-section .bg-\[radial-gradient\(--color-primary_1px\,transparent_1px\)\],
+#hero-section .opacity-10.dark\:opacity-15 {
+  display: none !important;
+}
+
+#hero-section > .absolute > .bg-gradient-to-br {
+  background-image:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 45%),
+    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 45%) !important;
+  background-color: var(--bg-page) !important;
+}
+
+.blur-3xl {
+  filter: blur(100px) !important;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0.08 !important;
+}
+
+/* ==========================================================================
+   5. شريط التنقل (Navbar)
+   ========================================================================== */
+#header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-links a {
+  position: relative;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding-block: 0.25rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-main);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+#theme-toggle-button {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+#theme-toggle-button:hover {
+  border-color: var(--color-primary);
+}
+
+.theme-toggle-circle {
+  background-color: #ffffff;
+}
+
+html.dark .theme-toggle-circle {
+  background-color: #0f172a;
+  transform: translateX(2rem);
+}
+
+html.dark .theme-toggle-circle .fa-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0);
+}
+
+html.dark .theme-toggle-circle .fa-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* ==========================================================================
+   6. قسم البداية (Hero Section) — تمركز واضح وتوازن بصري
+   ========================================================================== */
+#hero-section {
+  padding-top: calc(84px + 2.5rem);
+  padding-bottom: 4rem;
+}
+
+#hero-section .order-1.lg\:order-2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+#hero-section .w-\[350px\] {
+  width: 330px;
+  height: 330px;
+  border: 1.5px dashed color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+#hero-section .w-\[280px\] {
+  width: 275px;
+  height: 275px;
+  border: 1.5px solid color-mix(in srgb, var(--color-secondary) 25%, transparent);
+}
+
+#hero-section .relative.z-10 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero-section .-inset-3 {
+  position: absolute;
+  inset: -12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  filter: blur(20px);
+  opacity: 0.45;
+  z-index: 0;
+}
+
+#hero-section .-inset-2 {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  z-index: 1;
+}
+
+#hero-section .relative.w-64.h-64 {
+  position: relative;
+  z-index: 2;
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 4px solid var(--bg-page);
+  box-shadow: var(--shadow-elevated);
+}
+
+#hero-section .relative.w-64.h-64 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+#hero-section .relative.z-10:hover .relative.w-64.h-64 img {
+  transform: scale(1.05);
+}
+
+#hero-section .-top-4 {
+  top: -0.75rem;
+  z-index: 5;
+}
+#hero-section .-right-4 {
+  right: -0.75rem;
+  z-index: 5;
+}
+#hero-section .-bottom-4 {
+  bottom: -0.75rem;
+  z-index: 5;
+}
+#hero-section .-left-6 {
+  left: -1.25rem;
+  z-index: 5;
+}
+
+#hero-section .animate-bounce.bg-white,
+#hero-section .bg-white.dark\:bg-slate-800 {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+#hero-section .bg-white.dark\:bg-slate-800:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ==========================================================================
+   7. الأقسام والكروت والأزرار والهوفر (0.4s)
+   ========================================================================== */
+#about,
+#portfolio,
+#testimonials,
+#contact {
+  background-color: var(--bg-surface);
+}
+
+#skills-section,
+#experience,
+#statistics-section {
+  background-color: var(--bg-page);
+}
+
+#about .bg-slate-50,
+#about .bg-gray-200,
+#skills-section .bg-white,
+#skills-section .bg-slate-50,
+#skills-section .bg-slate-100,
+#portfolio .portfolio-item,
+#experience .timeline-card-left,
+#experience .timeline-card-right,
+#experience .bg-slate-50,
+#testimonials .testimonial-card > div,
+#contact .bg-slate-50 {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+#about .bg-slate-50:hover,
+#skills-section .rounded-2xl:hover,
+#portfolio .portfolio-item:hover,
+#experience .timeline-card-left:hover,
+#experience .timeline-card-right:hover,
+#testimonials .testimonial-card > div:hover,
+#contact a.group:hover,
+#contact .bg-slate-50:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary) !important;
+  box-shadow: var(--shadow-elevated);
+}
+
+.portfolio-item img {
+  transition: transform var(--transition-main);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.06);
+}
+
+#about .bg-slate-900 {
+  background-color: #090e1c !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+#about .bg-slate-800.border-b {
+  background-color: #121b33 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+#skills-section .bg-slate-200 {
+  background-color: rgba(148, 163, 184, 0.2) !important;
+  overflow: hidden;
+}
+
+#portfolio .bg-slate-100,
+#experience .bg-slate-100 {
+  background-color: var(--bg-muted) !important;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+.portfolio-filter {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.portfolio-filter:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.portfolio-filter.active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+a.bg-gradient-to-l,
+a.bg-linear-to-r,
+button[type="submit"].bg-linear-to-r {
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+
+a.bg-gradient-to-l:hover,
+a.bg-linear-to-r:hover,
+button[type="submit"].bg-linear-to-r:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+}
+
+/* ==========================================================================
+   8. ألوان هوفر طبيعية لأيقونات التواصل الاجتماعي
+   ========================================================================== */
+a[aria-label="GitHub"],
+a[aria-label="LinkedIn"],
+a[aria-label="Twitter"],
+a[aria-label="Instagram"],
+a[aria-label="Facebook"],
+a[aria-label="YouTube"],
+a[aria-label="Dribbble"],
+#footer a.w-10.h-10 {
+  background-color: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+a[aria-label="GitHub"]:hover,
+#footer a[aria-label="GitHub"]:hover {
+  background-color: #181717 !important;
+  color: #ffffff !important;
+  border-color: #181717 !important;
+  transform: translateY(-4px);
+}
+
+html.dark a[aria-label="GitHub"]:hover,
+html.dark #footer a[aria-label="GitHub"]:hover {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #ffffff !important;
+}
+
+a[aria-label="LinkedIn"]:hover,
+#footer a[aria-label="LinkedIn"]:hover {
+  background-color: #0a66c2 !important;
+  color: #ffffff !important;
+  border-color: #0a66c2 !important;
+  transform: translateY(-4px);
+}
+
+a[aria-label="Twitter"]:hover,
+#footer a[aria-label="Twitter"]:hover {
+  background-color: #1da1f2 !important;
+  color: #ffffff !important;
+  border-color: #1da1f2 !important;
+  transform: translateY(-4px);
+}
+
+a[aria-label="Instagram"]:hover,
+#footer a[aria-label="Instagram"]:hover {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af) !important;
+  color: #ffffff !important;
+  border-color: #dd2a7b !important;
+  transform: translateY(-4px);
+}
+
+a[aria-label="Facebook"]:hover,
+#footer a[aria-label="Facebook"]:hover {
+  background-color: #1877f2 !important;
+  color: #ffffff !important;
+  border-color: #1877f2 !important;
+  transform: translateY(-4px);
+}
+
+a[aria-label="YouTube"]:hover,
+#footer a[aria-label="YouTube"]:hover {
+  background-color: #ff0000 !important;
+  color: #ffffff !important;
+  border-color: #ff0000 !important;
+  transform: translateY(-4px);
+}
+
+a[aria-label="Dribbble"]:hover,
+#footer a[aria-label="Dribbble"]:hover {
+  background-color: #ea4c89 !important;
+  color: #ffffff !important;
+  border-color: #ea4c89 !important;
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   9. التوصيات، التايم لاين، الفورم، والفوتر
+   ========================================================================== */
+#testimonials > .container > .bg-linear-to-r.p-1.rounded-3xl {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)) !important;
+}
+
+#testimonials > .container > .bg-linear-to-r.p-1.rounded-3xl > .bg-white {
+  background-color: var(--bg-page) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+#testimonials a.border-2 {
+  border: 2px solid var(--color-primary) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-card);
+}
+
+#testimonials a.border-2:hover {
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+  transform: translateY(-3px);
+}
+
+.timeline-card-left,
+.timeline-card-right {
+  position: relative;
+}
+
+.timeline-card-left::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -10px;
+  transform: translateY(-50%);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 10px solid var(--border-subtle);
+  transition: border-right-color var(--transition-main);
+}
+
+.timeline-card-left:hover::after {
+  border-right-color: var(--color-primary);
+}
+
+.timeline-card-right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  transform: translateY(-50%);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 10px solid var(--border-subtle);
+  transition: border-left-color var(--transition-main);
+}
+
+.timeline-card-right:hover::after {
+  border-left-color: var(--color-secondary);
+}
+
+#contact input,
+#contact textarea,
+#contact .custom-select {
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+#contact input:focus,
+#contact textarea:focus,
+#contact .custom-select:focus {
+  outline: none;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+#contact .custom-options {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-elevated);
+}
+
+#contact .custom-option:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  color: var(--color-primary);
+}
+
+#contact .bg-white.dark\:bg-slate-900 {
+  background-color: var(--bg-surface) !important;
+}
+
+#footer {
+  background-color: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+}
+
+#footer ul a {
+  display: inline-block;
+}
+
+#footer ul a:hover {
+  color: var(--color-primary);
+  transform: translateX(-3px);
+}
+
+/* ==========================================================================
+   10. السايد بار وزرار الترس المتحرك وزر الصعود للأعلى
+   ========================================================================== */
+#settings-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 70;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem 0 0 0.75rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-right: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#settings-toggle.is-open {
+  right: 320px;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+#settings-toggle:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+#settings-sidebar {
+  background-color: var(--bg-surface) !important;
+  border-left: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+.font-option {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 0.85rem;
+}
+
+.font-option:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.font-option.active {
+  border-color: var(--color-primary) !important;
+  background-color: color-mix(in srgb, var(--color-primary) 11%, transparent) !important;
+}
+
+.font-option.active .opacity-0 {
+  opacity: 1 !important;
+}
+
+#reset-settings {
+  background-color: var(--bg-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+#reset-settings:hover {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+#scroll-to-top {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 12px 26px -6px color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+#scroll-to-top:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* ==========================================================================
+   11. الأنيميشن
+   ========================================================================== */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(-8%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes gradientMove {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-spin {
+  animation: spin 26s linear infinite;
+}
+.animate-ping {
+  animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.animate-pulse {
+  animation: pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.animate-bounce {
+  animation: bounce 2.6s infinite;
+}
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradientMove 5s ease infinite;
+}
+
+/* ==========================================================================
+   12. الريسبونسيف (Tablet & Mobile)
+   ========================================================================== */
+@media (min-width: 640px) {
+  .sm\:w-1\/2 {
+    width: 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:flex {
+    display: flex;
+  }
+  .md\:flex-row {
+    flex-direction: row;
+  }
+  .md\:w-auto {
+    width: auto;
+  }
+  .md\:px-8 {
+    padding-inline: 2rem;
+  }
+  .md\:mb-0 {
+    margin-bottom: 0;
+  }
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:text-base {
+    font-size: 1rem;
+  }
+  .md\:text-xl {
+    font-size: 1.25rem;
+  }
+  .md\:text-2xl {
+    font-size: 1.5rem;
+  }
+  .md\:text-6xl {
+    font-size: 3.5rem;
+  }
+
+  #hero-section .relative.w-64.h-64 {
+    width: 330px;
+    height: 330px;
+  }
+  #hero-section .w-\[350px\] {
+    width: 435px;
+    height: 435px;
+  }
+  #hero-section .w-\[280px\] {
+    width: 370px;
+    height: 370px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:pt-0 {
+    padding-top: 0;
+  }
+  .lg\:px-4 {
+    padding-inline: 1rem;
+  }
+  .lg\:px-8 {
+    padding-inline: 2rem;
+  }
+  .lg\:mx-0 {
+    margin-inline: 0;
+  }
+  .lg\:mr-0 {
+    margin-right: 0;
+  }
+  .lg\:gap-16 {
+    gap: 4rem;
+  }
+  .lg\:w-1\/3 {
+    width: 33.333333%;
+  }
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lg\:order-1 {
+    order: 1;
+  }
+  .lg\:order-2 {
+    order: 2;
+  }
+  .lg\:text-right {
+    text-align: right;
+  }
+  .lg\:text-7xl {
+    font-size: 4.25rem;
+  }
+  .lg\:justify-end {
+    justify-content: flex-end;
+  }
+  .lg\:justify-start {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1023px) {
+  .nav-links {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+  #hero-section .order-2 {
+    order: 2;
+  }
+  #hero-section .order-1 {
+    order: 1;
+  }
+  #hero-section .lg\:justify-end {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767px) {
+  #header .container {
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-block: 0.75rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  #hero-section {
+    padding-top: 9.5rem;
+  }
+
+  #hero-section .order-1.lg\:order-2 {
+    min-height: 320px;
+  }
+
+  .text-5xl {
+    font-size: 2.1rem;
+  }
+  .text-4xl {
+    font-size: 1.9rem;
+  }
+  .p-12 {
+    padding: 1.5rem;
+  }
+  .py-24 {
+    padding-block: 3.75rem;
+  }
+
+  .experience-section .relative > .absolute.right-1\/2 {
+    display: none !important;
+  }
+
+  .experience-section .relative.flex.items-center {
+    flex-direction: column;
+  }
+
+  .experience-section .relative.flex.items-center > .w-1\/2 {
+    width: 100% !important;
+    padding: 0 !important;
+    text-align: right !important;
+  }
+
+  .experience-section .relative.flex.items-center > .w-1\/2:empty {
+    display: none !important;
+  }
+
+  .timeline-card-left::after,
+  .timeline-card-right::after {
+    display: none !important;
+  }
+
+  .timeline-card-left,
+  .timeline-card-right {
+    border-top: 3px solid var(--color-primary) !important;
+  }
+
+  #settings-sidebar {
+    width: 280px;
+  }
+
+  #settings-toggle.is-open {
+    right: 280px;
+  }
+
+  #footer .grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  #footer .grid > div:nth-child(2),
+  #footer .grid > div:nth-child(3) {
+    display: none !important;
+  }
+}
+/* =====================================================
+   Mobile Menu
+   ===================================================== */
+#mobile-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #mobile-menu-toggle {
+    display: flex !important;
+  }
+
+  .nav-links {
+    display: none !important;
+  }
+}
+
+#mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100%;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  z-index: 80;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: var(--shadow-elevated);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#mobile-menu.is-open {
+  transform: translateX(0);
+}
+
+#mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 70;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+#mobile-menu-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#mobile-menu .mobile-nav-links a {
+  display: block;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  transition: all 0.25s ease;
+}
+
+#mobile-menu .mobile-nav-links a:hover,
+#mobile-menu .mobile-nav-links a.active {
+  background-color: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}
